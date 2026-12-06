@@ -29,6 +29,12 @@ jobs:
         run: npm ci
       - name: Build
         run: npm run build
+      - name: Verify build output
+        run: |
+            echo "===== DIST FILES ====="
+            find dist -maxdepth 3 -type f
+            echo "===== DIST INDEX.HTML ====="
+            cat dist/index.html
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
